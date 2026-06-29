@@ -1,0 +1,302 @@
+[
+  {
+    "id": "txn_001",
+    "accountId": "acct_checking_01",
+    "date": "2026-06-28",
+    "description": "Whole Foods Market",
+    "category": "Groceries",
+    "amount": -87.34,
+    "runningBalance": 12450.83,
+    "type": "debit"
+  },
+  {
+    "id": "txn_002",
+    "accountId": "acct_checking_01",
+    "date": "2026-06-27",
+    "description": "Direct Deposit - Apex Corp",
+    "category": "Income",
+    "amount": 3250.00,
+    "runningBalance": 12538.17,
+    "type": "credit"
+  },
+  {
+    "id": "txn_003",
+    "accountId": "acct_checking_01",
+    "date": "2026-06-26",
+    "description": "Shell Gas Station",
+    "category": "Transportation",
+    "amount": -52.18,
+    "runningBalance": 9288.17,
+    "type": "debit"
+  },
+  {
+    "id": "txn_004",
+    "accountId": "acct_checking_01",
+    "date": "2026-06-25",
+    "description": "Netflix Subscription",
+    "category": "Entertainment",
+    "amount": -15.99,
+    "runningBalance": 9340.35,
+    "type": "debit"
+  },
+  {
+    "id": "txn_005",
+    "accountId": "acct_checking_01",
+    "date": "2026-06-24",
+    "description": "Starbucks Coffee",
+    "category": "Dining",
+    "amount": -6.45,
+    "runningBalance": 9356.34,
+    "type": "debit"
+  },
+  {
+    "id": "txn_006",
+    "accountId": "acct_checking_01",
+    "date": "2026-06-23",
+    "description": "Transfer to Emergency Fund",
+    "category": "Transfer",
+    "amount": -500.00,
+    "runningBalance": 9362.79,
+    "type": "debit"
+  },
+  {
+    "id": "txn_007",
+    "accountId": "acct_checking_01",
+    "date": "2026-06-22",
+    "description": "Amazon.com",
+    "category": "Shopping",
+    "amount": -134.56,
+    "runningBalance": 9862.79,
+    "type": "debit"
+  },
+  {
+    "id": "txn_008",
+    "accountId": "acct_checking_01",
+    "date": "2026-06-21",
+    "description": "City Water & Power",
+    "category": "Utilities",
+    "amount": -145.30,
+    "runningBalance": 9997.35,
+    "type": "debit"
+  },
+  {
+    "id": "txn_009",
+    "accountId": "acct_checking_01",
+    "date": "2026-06-20",
+    "description": "Trader Joe's",
+    "category": "Groceries",
+    "amount": -62.11,
+    "runningBalance": 10142.65,
+    "type": "debit"
+  },
+  {
+    "id": "txn_010",
+    "accountId": "acct_checking_01",
+    "date": "2026-06-19",
+    "description": "Venmo - Sarah K.",
+    "category": "Transfer",
+    "amount": 45.00,
+    "runningBalance": 10204.76,
+    "type": "credit"
+  },
+  {
+    "id": "txn_011",
+    "accountId": "acct_checking_01",
+    "date": "2026-06-18",
+    "description": "Uber Ride",
+    "category": "Transportation",
+    "amount": -23.47,
+    "runningBalance": 10159.76,
+    "type": "debit"
+  },
+  {
+    "id": "txn_012",
+    "accountId": "acct_checking_01",
+    "date": "2026-06-17",
+    "description": "Chipotle Mexican Grill",
+    "category": "Dining",
+    "amount": -14.25,
+    "runningBalance": 10183.23,
+    "type": "debit"
+  },
+  {
+    "id": "txn_013",
+    "accountId": "acct_checking_01",
+    "date": "2026-06-15",
+    "description": "Direct Deposit - Apex Corp",
+    "category": "Income",
+    "amount": 3250.00,
+    "runningBalance": 10197.48,
+    "type": "credit"
+  },
+  {
+    "id": "txn_014",
+    "accountId": "acct_checking_01",
+    "date": "2026-06-14",
+    "description": "AT&T Wireless",
+    "category": "Utilities",
+    "amount": -89.99,
+    "runningBalance": 6947.48,
+    "type": "debit"
+  },
+  {
+    "id": "txn_015",
+    "accountId": "acct_checking_01",
+    "date": "2026-06-13",
+    "description": "Target",
+    "category": "Shopping",
+    "amount": -67.82,
+    "runningBalance": 7037.47,
+    "type": "debit"
+  },
+  {
+    "id": "txn_016",
+    "accountId": "acct_savings_01",
+    "date": "2026-06-23",
+    "description": "Transfer from Primary Checking",
+    "category": "Transfer",
+    "amount": 500.00,
+    "runningBalance": 28750.00,
+    "type": "credit"
+  },
+  {
+    "id": "txn_017",
+    "accountId": "acct_savings_01",
+    "date": "2026-06-01",
+    "description": "Interest Payment",
+    "category": "Income",
+    "amount": 38.42,
+    "runningBalance": 28250.00,
+    "type": "credit"
+  },
+  {
+    "id": "txn_018",
+    "accountId": "acct_savings_01",
+    "date": "2026-05-23",
+    "description": "Transfer from Primary Checking",
+    "category": "Transfer",
+    "amount": 500.00,
+    "runningBalance": 28211.58,
+    "type": "credit"
+  },
+  {
+    "id": "txn_019",
+    "accountId": "acct_savings_02",
+    "date": "2026-06-15",
+    "description": "Auto-Save Deposit",
+    "category": "Transfer",
+    "amount": 200.00,
+    "runningBalance": 4320.50,
+    "type": "credit"
+  },
+  {
+    "id": "txn_020",
+    "accountId": "acct_savings_02",
+    "date": "2026-06-01",
+    "description": "Interest Payment",
+    "category": "Income",
+    "amount": 5.82,
+    "runningBalance": 4120.50,
+    "type": "credit"
+  },
+  {
+    "id": "txn_021",
+    "accountId": "acct_savings_02",
+    "date": "2026-05-15",
+    "description": "Auto-Save Deposit",
+    "category": "Transfer",
+    "amount": 200.00,
+    "runningBalance": 4114.68,
+    "type": "credit"
+  },
+  {
+    "id": "txn_022",
+    "accountId": "acct_credit_01",
+    "date": "2026-06-27",
+    "description": "Best Buy Electronics",
+    "category": "Shopping",
+    "amount": -299.99,
+    "runningBalance": -1834.22,
+    "type": "debit"
+  },
+  {
+    "id": "txn_023",
+    "accountId": "acct_credit_01",
+    "date": "2026-06-25",
+    "description": "Payment - Thank You",
+    "category": "Payment",
+    "amount": 500.00,
+    "runningBalance": -1534.23,
+    "type": "credit"
+  },
+  {
+    "id": "txn_024",
+    "accountId": "acct_credit_01",
+    "date": "2026-06-22",
+    "description": "Delta Airlines",
+    "category": "Travel",
+    "amount": -387.50,
+    "runningBalance": -2034.23,
+    "type": "debit"
+  },
+  {
+    "id": "txn_025",
+    "accountId": "acct_credit_01",
+    "date": "2026-06-20",
+    "description": "Hilton Hotels",
+    "category": "Travel",
+    "amount": -245.00,
+    "runningBalance": -1646.73,
+    "type": "debit"
+  },
+  {
+    "id": "txn_026",
+    "accountId": "acct_credit_01",
+    "date": "2026-06-18",
+    "description": "Spotify Premium",
+    "category": "Entertainment",
+    "amount": -10.99,
+    "runningBalance": -1401.73,
+    "type": "debit"
+  },
+  {
+    "id": "txn_027",
+    "accountId": "acct_credit_01",
+    "date": "2026-06-15",
+    "description": "Costco Wholesale",
+    "category": "Groceries",
+    "amount": -156.78,
+    "runningBalance": -1390.74,
+    "type": "debit"
+  },
+  {
+    "id": "txn_028",
+    "accountId": "acct_credit_01",
+    "date": "2026-06-12",
+    "description": "Apple.com",
+    "category": "Shopping",
+    "amount": -49.99,
+    "runningBalance": -1233.96,
+    "type": "debit"
+  },
+  {
+    "id": "txn_029",
+    "accountId": "acct_credit_01",
+    "date": "2026-06-10",
+    "description": "The Cheesecake Factory",
+    "category": "Dining",
+    "amount": -78.45,
+    "runningBalance": -1183.97,
+    "type": "debit"
+  },
+  {
+    "id": "txn_030",
+    "accountId": "acct_credit_01",
+    "date": "2026-06-08",
+    "description": "Payment - Thank You",
+    "category": "Payment",
+    "amount": 750.00,
+    "runningBalance": -1105.52,
+    "type": "credit"
+  }
+]

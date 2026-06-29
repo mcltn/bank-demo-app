@@ -1,0 +1,22 @@
+{
+  "id": "usr_001",
+  "firstName": "Alexandra",
+  "lastName": "Morgan",
+  "email": "alexandra.morgan@email.com",
+  "phone": "+1 (555) 234-5678",
+  "address": {
+    "street": "742 Evergreen Lane",
+    "city": "Westfield",
+    "state": "CA",
+    "zip": "90210"
+  },
+  "memberSince": "2019-03-15",
+  "avatarColor": "#2563EB",
+  "notifications": {
+    "emailAlerts": true,
+    "smsAlerts": false,
+    "pushNotifications": true,
+    "monthlyStatements": true,
+    "marketingEmails": false
+  }
+}

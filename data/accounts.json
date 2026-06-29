@@ -1,0 +1,51 @@
+[
+  {
+    "id": "acct_checking_01",
+    "userId": "usr_001",
+    "type": "checking",
+    "nickname": "Primary Checking",
+    "accountNumber": "****4521",
+    "routingNumber": "****0012",
+    "balance": 12450.83,
+    "availableBalance": 12200.00,
+    "status": "active",
+    "openedDate": "2019-03-15"
+  },
+  {
+    "id": "acct_savings_01",
+    "userId": "usr_001",
+    "type": "savings",
+    "nickname": "Emergency Fund",
+    "accountNumber": "****7834",
+    "routingNumber": "****0012",
+    "balance": 28750.00,
+    "availableBalance": 28750.00,
+    "status": "active",
+    "openedDate": "2019-06-01"
+  },
+  {
+    "id": "acct_savings_02",
+    "userId": "usr_001",
+    "type": "savings",
+    "nickname": "Vacation Fund",
+    "accountNumber": "****9102",
+    "routingNumber": "****0012",
+    "balance": 4320.50,
+    "availableBalance": 4320.50,
+    "status": "active",
+    "openedDate": "2021-01-10"
+  },
+  {
+    "id": "acct_credit_01",
+    "userId": "usr_001",
+    "type": "credit",
+    "nickname": "Rewards Visa",
+    "accountNumber": "****6278",
+    "routingNumber": null,
+    "balance": -1834.22,
+    "availableBalance": 8165.78,
+    "creditLimit": 10000.00,
+    "status": "active",
+    "openedDate": "2020-09-20"
+  }
+]

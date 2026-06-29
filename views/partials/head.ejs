@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Bank</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="#2563EB"/>
+          <path d="M8 22L16 8L24 22H8Z" fill="white" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M13 18H19" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M14.5 15H17.5" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">Apex Bank</span>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z"/></svg>
+      </button>
+    </div>
+    <ul class="nav-links">
+      <li>
+        <a href="/" class="nav-link <%= activePage === 'dashboard' ? 'active' : '' %>">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a href="/accounts" class="nav-link <%= activePage === 'accounts' ? 'active' : '' %>">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z"/><path fill-rule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z" clip-rule="evenodd"/></svg>
+          <span>Accounts</span>
+        </a>
+      </li>
+      <li>
+        <a href="/profile" class="nav-link <%= activePage === 'profile' ? 'active' : '' %>">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+          <span>Profile</span>
+        </a>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="user-badge">
+        <div class="avatar-small" style="background-color: <%= user.avatarColor %>">
+          <%= user.firstName.charAt(0) %><%= user.lastName.charAt(0) %>
+        </div>
+        <div class="user-badge-info">
+          <span class="user-badge-name"><%= user.firstName %> <%= user.lastName %></span>
+          <span class="user-badge-email"><%= user.email %></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-header" id="mobileHeader">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+    </button>
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="8" fill="#2563EB"/>
+        <path d="M8 22L16 8L24 22H8Z" fill="white" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M13 18H19" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M14.5 15H17.5" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text">Apex Bank</span>
+    </div>
+    <div style="width: 24px;"></div>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content">

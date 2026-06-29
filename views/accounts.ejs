@@ -1,0 +1,54 @@
+<%- include('partials/head') %>
+
+<div class="page-header">
+  <h1>Accounts</h1>
+  <p class="subtitle">Manage your bank accounts</p>
+</div>
+
+<div class="accounts-grid">
+  <% accounts.forEach(function(a) { %>
+    <a href="/accounts/<%= a.id %>" class="card account-card">
+      <div class="account-card-top">
+        <div>
+          <span class="account-nickname"><%= a.nickname %></span>
+          <span class="account-type-label"><%= a.type.charAt(0).toUpperCase() + a.type.slice(1) %></span>
+        </div>
+        <span class="status-badge <%= a.status %>"><%= a.status.charAt(0).toUpperCase() + a.status.slice(1) %></span>
+      </div>
+      <div class="account-card-body">
+        <span class="account-number"><%= a.accountNumber %></span>
+        <div class="account-balance-section">
+          <span class="account-balance-label">Current Balance</span>
+          <span class="account-balance-value">
+            <% if (a.type === 'credit') { %>
+              <span class="debit">$<%= Math.abs(a.balance).toLocaleString('en-US', {minimumFractionDigits: 2}) %></span>
+            <% } else { %>
+              $<%= a.balance.toLocaleString('en-US', {minimumFractionDigits: 2}) %>
+            <% } %>
+          </span>
+        </div>
+        <% if (a.type === 'credit') { %>
+          <div class="account-meta-row">
+            <span class="account-meta">Available Credit</span>
+            <span class="account-meta-value">$<%= a.availableBalance.toLocaleString('en-US', {minimumFractionDigits: 2}) %></span>
+          </div>
+          <div class="account-meta-row">
+            <span class="account-meta">Credit Limit</span>
+            <span class="account-meta-value">$<%= a.creditLimit.toLocaleString('en-US', {minimumFractionDigits: 2}) %></span>
+          </div>
+        <% } else { %>
+          <div class="account-meta-row">
+            <span class="account-meta">Available Balance</span>
+            <span class="account-meta-value">$<%= a.availableBalance.toLocaleString('en-US', {minimumFractionDigits: 2}) %></span>
+          </div>
+        <% } %>
+      </div>
+      <div class="account-card-footer">
+        <span class="account-meta">Opened <%= new Date(a.openedDate).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) %></span>
+        <span class="card-link">View Details &rarr;</span>
+      </div>
+    </a>
+  <% }); %>
+</div>
+
+<%- include('partials/foot') %>

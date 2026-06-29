@@ -1,0 +1,124 @@
+<%- include('partials/head') %>
+
+<div class="page-header">
+  <div>
+    <h1>Welcome back, <%= user.firstName %></h1>
+    <p class="subtitle">Here's your financial overview</p>
+  </div>
+</div>
+
+<div class="summary-cards">
+  <div class="card summary-card">
+    <div class="summary-card-header">
+      <span class="summary-label">Total Balance</span>
+      <div class="summary-icon blue">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z"/><path fill-rule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z" clip-rule="evenodd"/></svg>
+      </div>
+    </div>
+    <span class="summary-value">$<%= summary.totalBalance.toLocaleString('en-US', {minimumFractionDigits: 2}) %></span>
+  </div>
+  <div class="card summary-card">
+    <div class="summary-card-header">
+      <span class="summary-label">Monthly Income</span>
+      <div class="summary-icon green">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+      </div>
+    </div>
+    <span class="summary-value credit">+$<%= summary.monthlyIncome.toLocaleString('en-US', {minimumFractionDigits: 2}) %></span>
+  </div>
+  <div class="card summary-card">
+    <div class="summary-card-header">
+      <span class="summary-label">Monthly Expenses</span>
+      <div class="summary-icon red">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+      </div>
+    </div>
+    <span class="summary-value debit">−$<%= summary.monthlyExpenses.toLocaleString('en-US', {minimumFractionDigits: 2}) %></span>
+  </div>
+  <div class="card summary-card">
+    <div class="summary-card-header">
+      <span class="summary-label">Savings Goal</span>
+      <div class="summary-icon purple">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/></svg>
+      </div>
+    </div>
+    <span class="summary-value"><%= summary.savingsProgress.toFixed(1) %>%</span>
+    <div class="progress-bar">
+      <div class="progress-fill" style="width: <%= summary.savingsProgress %>%"></div>
+    </div>
+    <span class="summary-subtext">$<%= summary.currentSavings.toLocaleString('en-US', {minimumFractionDigits: 2}) %> of $<%= summary.savingsGoal.toLocaleString('en-US', {minimumFractionDigits: 2}) %></span>
+  </div>
+</div>
+
+<div class="dashboard-grid">
+  <div class="card">
+    <div class="card-header">
+      <h2>Recent Transactions</h2>
+      <a href="/accounts" class="card-link">View All &rarr;</a>
+    </div>
+    <div class="transactions-list">
+      <% recentTransactions.forEach(function(t) { %>
+        <% const isCredit = t.amount > 0; %>
+        <div class="transaction-row">
+          <div class="transaction-info">
+            <div class="category-dot" data-category="<%= t.category %>"></div>
+            <div>
+              <span class="transaction-desc"><%= t.description %></span>
+              <span class="transaction-meta"><%= t.category %> &middot; <%= new Date(t.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) %></span>
+            </div>
+          </div>
+          <span class="transaction-amount <%= isCredit ? 'credit' : 'debit' %>">
+            <%= isCredit ? '+' : '−' %>$<%= Math.abs(t.amount).toLocaleString('en-US', {minimumFractionDigits: 2}) %>
+          </span>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>Spending by Category</h2>
+    </div>
+    <div class="category-chart">
+      <% const maxAmount = Math.max(...Object.values(summary.categoryBreakdown)); %>
+      <% Object.entries(summary.categoryBreakdown).sort((a,b) => b[1] - a[1]).forEach(function([cat, amount]) { %>
+        <div class="chart-row">
+          <div class="chart-label">
+            <span class="category-dot" data-category="<%= cat %>"></span>
+            <span><%= cat %></span>
+          </div>
+          <div class="chart-bar-wrapper">
+            <div class="chart-bar" style="width: <%= (amount / maxAmount) * 100 %>%"></div>
+          </div>
+          <span class="chart-amount">$<%= amount.toLocaleString('en-US', {minimumFractionDigits: 2}) %></span>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2>Your Accounts</h2>
+    <a href="/accounts" class="card-link">Manage &rarr;</a>
+  </div>
+  <div class="quick-accounts">
+    <% accounts.forEach(function(a) { %>
+      <a href="/accounts/<%= a.id %>" class="quick-account">
+        <div class="quick-account-info">
+          <span class="quick-account-name"><%= a.nickname %></span>
+          <span class="quick-account-type"><%= a.type.charAt(0).toUpperCase() + a.type.slice(1) %> &middot; <%= a.accountNumber %></span>
+        </div>
+        <span class="quick-account-balance">
+          <% if (a.type === 'credit') { %>
+            $<%= Math.abs(a.balance).toLocaleString('en-US', {minimumFractionDigits: 2}) %> owed
+          <% } else { %>
+            $<%= a.balance.toLocaleString('en-US', {minimumFractionDigits: 2}) %>
+          <% } %>
+        </span>
+      </a>
+    <% }); %>
+  </div>
+</div>
+
+<%- include('partials/foot') %>

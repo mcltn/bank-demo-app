@@ -1,0 +1,112 @@
+<%- include('partials/head') %>
+
+<div class="page-header">
+  <h1>Profile</h1>
+  <p class="subtitle">Your personal information</p>
+</div>
+
+<div class="profile-layout">
+  <div class="card profile-card">
+    <div class="profile-hero">
+      <div class="avatar-large" style="background-color: <%= user.avatarColor %>">
+        <%= user.firstName.charAt(0) %><%= user.lastName.charAt(0) %>
+      </div>
+      <h2 class="profile-name"><%= user.firstName %> <%= user.lastName %></h2>
+      <span class="profile-member">Member since <%= new Date(user.memberSince).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) %></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>Contact Information</h2>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-item">
+        <span class="detail-label">Email</span>
+        <span class="detail-value"><%= user.email %></span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Phone</span>
+        <span class="detail-value"><%= user.phone %></span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Address</span>
+        <span class="detail-value"><%= user.address.street %><br><%= user.address.city %>, <%= user.address.state %> <%= user.address.zip %></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>Linked Accounts</h2>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-item">
+        <span class="detail-label">Total Accounts</span>
+        <span class="detail-value"><%= accounts.length %></span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Account Types</span>
+        <span class="detail-value">
+          <% const types = [...new Set(accounts.map(a => a.type))]; %>
+          <%= types.map(t => t.charAt(0).toUpperCase() + t.slice(1)).join(', ') %>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>Notification Preferences</h2>
+    </div>
+    <div class="notification-list">
+      <div class="notification-item">
+        <div>
+          <span class="notification-title">Email Alerts</span>
+          <span class="notification-desc">Receive transaction alerts via email</span>
+        </div>
+        <div class="toggle <%= user.notifications.emailAlerts ? 'active' : '' %>">
+          <div class="toggle-knob"></div>
+        </div>
+      </div>
+      <div class="notification-item">
+        <div>
+          <span class="notification-title">SMS Alerts</span>
+          <span class="notification-desc">Receive text message notifications</span>
+        </div>
+        <div class="toggle <%= user.notifications.smsAlerts ? 'active' : '' %>">
+          <div class="toggle-knob"></div>
+        </div>
+      </div>
+      <div class="notification-item">
+        <div>
+          <span class="notification-title">Push Notifications</span>
+          <span class="notification-desc">Browser push notifications</span>
+        </div>
+        <div class="toggle <%= user.notifications.pushNotifications ? 'active' : '' %>">
+          <div class="toggle-knob"></div>
+        </div>
+      </div>
+      <div class="notification-item">
+        <div>
+          <span class="notification-title">Monthly Statements</span>
+          <span class="notification-desc">Receive monthly account statements</span>
+        </div>
+        <div class="toggle <%= user.notifications.monthlyStatements ? 'active' : '' %>">
+          <div class="toggle-knob"></div>
+        </div>
+      </div>
+      <div class="notification-item">
+        <div>
+          <span class="notification-title">Marketing Emails</span>
+          <span class="notification-desc">Promotional offers and updates</span>
+        </div>
+        <div class="toggle <%= user.notifications.marketingEmails ? 'active' : '' %>">
+          <div class="toggle-knob"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/foot') %>
