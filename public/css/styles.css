@@ -24,6 +24,185 @@
   --sidebar-width: 260px;
 }
 
+/* ── Dark Theme ── */
+[data-theme="dark"] {
+  --color-primary: #93C5FD;
+  --color-accent: #60A5FA;
+  --color-accent-light: #1E3A5F;
+  --color-success: #4ADE80;
+  --color-success-light: #14532D;
+  --color-danger: #F87171;
+  --color-danger-light: #7F1D1D;
+  --color-purple: #A78BFA;
+  --color-purple-light: #3B0764;
+  --color-orange: #FB923C;
+  --color-orange-light: #7C2D12;
+  --color-bg: #0F172A;
+  --color-surface: #1E293B;
+  --color-text: #E2E8F0;
+  --color-text-secondary: #94A3B8;
+  --color-border: #334155;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.3), 0 2px 4px rgba(0,0,0,0.2);
+}
+
+[data-theme="dark"] .sidebar {
+  background: #0F172A;
+}
+
+[data-theme="dark"] .mobile-header {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .bottom-nav {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .transactions-table tbody tr:nth-child(even) {
+  background: rgba(255,255,255,0.03);
+}
+
+[data-theme="dark"] .category-pill {
+  background: rgba(255,255,255,0.1);
+}
+
+[data-theme="dark"] .category-pill[data-category="Groceries"] { background: #14532D; color: #86EFAC; }
+[data-theme="dark"] .category-pill[data-category="Income"] { background: #1E3A5F; color: #93C5FD; }
+[data-theme="dark"] .category-pill[data-category="Transportation"] { background: #7C2D12; color: #FDBA74; }
+[data-theme="dark"] .category-pill[data-category="Entertainment"] { background: #3B0764; color: #C4B5FD; }
+[data-theme="dark"] .category-pill[data-category="Dining"] { background: #831843; color: #F9A8D4; }
+[data-theme="dark"] .category-pill[data-category="Transfer"] { background: #164E63; color: #67E8F9; }
+[data-theme="dark"] .category-pill[data-category="Shopping"] { background: #713F12; color: #FDE047; }
+[data-theme="dark"] .category-pill[data-category="Utilities"] { background: #312E81; color: #A5B4FC; }
+[data-theme="dark"] .category-pill[data-category="Travel"] { background: #064E3B; color: #6EE7B7; }
+[data-theme="dark"] .category-pill[data-category="Payment"] { background: #1E3A5F; color: #93C5FD; }
+
+/* ── Settings Dropdown ── */
+.settings-container {
+  position: relative;
+}
+
+.settings-btn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.7);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: var(--radius);
+  transition: background 0.15s, color 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-btn:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.settings-dropdown {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 8px;
+  min-width: 200px;
+  z-index: 200;
+}
+
+.settings-dropdown.open {
+  display: block;
+}
+
+.settings-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background 0.15s;
+  gap: 12px;
+  user-select: none;
+}
+
+.settings-dropdown-item:hover {
+  background: var(--color-bg);
+}
+
+.theme-toggle-track {
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--color-border);
+  position: relative;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.theme-toggle-track.active {
+  background: var(--color-accent);
+}
+
+.theme-toggle-knob {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.theme-toggle-track.active .theme-toggle-knob {
+  transform: translateX(20px);
+}
+
+/* Mobile settings button */
+.mobile-settings-btn {
+  background: none;
+  border: none;
+  color: var(--color-text);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-settings-container {
+  position: relative;
+}
+
+.mobile-settings-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 8px;
+  min-width: 200px;
+  z-index: 200;
+}
+
+.mobile-settings-dropdown.open {
+  display: block;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;

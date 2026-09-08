@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Apex Bank</title>
   <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    (function() {
+      var t = localStorage.getItem('apex-theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
   <nav class="sidebar" id="sidebar">
@@ -43,6 +49,19 @@
       </li>
     </ul>
     <div class="sidebar-footer">
+      <div class="settings-container" style="margin-bottom: 12px;">
+        <button class="settings-btn" id="settingsBtn" aria-label="Settings">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>
+        </button>
+        <div class="settings-dropdown" id="settingsDropdown">
+          <div class="settings-dropdown-item" id="themeToggle">
+            <span>Dark Mode</span>
+            <div class="theme-toggle-track">
+              <div class="theme-toggle-knob"></div>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="user-badge">
         <div class="avatar-small" style="background-color: <%= user.avatarColor %>">
           <%= user.firstName.charAt(0) %><%= user.lastName.charAt(0) %>
@@ -68,7 +87,19 @@
       </svg>
       <span class="logo-text">Apex Bank</span>
     </div>
-    <div style="width: 24px;"></div>
+    <div class="mobile-settings-container">
+      <button class="mobile-settings-btn" id="mobileSettingsBtn" aria-label="Settings">
+        <svg width="24" height="24" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>
+      </button>
+      <div class="mobile-settings-dropdown" id="mobileSettingsDropdown">
+        <div class="settings-dropdown-item" id="mobileThemeToggle">
+          <span>Dark Mode</span>
+          <div class="theme-toggle-track">
+            <div class="theme-toggle-knob"></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
