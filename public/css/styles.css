@@ -24,6 +24,27 @@
   --sidebar-width: 260px;
 }
 
+[data-theme="dark"] {
+  --color-primary: #0F1B2E;
+  --color-accent: #3B82F6;
+  --color-accent-light: #1E3A5F;
+  --color-success: #22C55E;
+  --color-success-light: #14532D;
+  --color-danger: #F87171;
+  --color-danger-light: #7F1D1D;
+  --color-purple: #A78BFA;
+  --color-purple-light: #4C1D95;
+  --color-orange: #FB923C;
+  --color-orange-light: #7C2D12;
+  --color-bg: #0B1220;
+  --color-surface: #161F32;
+  --color-text: #E2E8F0;
+  --color-text-secondary: #94A3B8;
+  --color-border: #2A3752;
+  --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.35), 0 2px 4px rgba(0,0,0,0.3);
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -41,6 +62,7 @@ body {
   color: var(--color-text);
   line-height: 1.5;
   min-height: 100vh;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 /* ── Sidebar ── */
@@ -160,6 +182,54 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* ── Theme Toggle ── */
+.theme-toggle-wrap {
+  padding: 4px 20px 12px;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  border: none;
+  border-radius: var(--radius);
+  color: rgba(255,255,255,0.85);
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.theme-toggle:hover {
+  background: rgba(255,255,255,0.16);
+}
+
+.theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: block;
+}
+
+.theme-toggle-mobile {
+  width: auto;
+  background: transparent;
+  color: var(--color-text);
+  padding: 6px;
+}
+
+.theme-toggle-mobile:hover {
+  background: var(--color-bg);
 }
 
 /* ── Mobile Header ── */

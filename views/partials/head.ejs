@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Apex Bank</title>
   <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <nav class="sidebar" id="sidebar">
@@ -20,6 +30,13 @@
       </div>
       <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z"/></svg>
+      </button>
+    </div>
+    <div class="theme-toggle-wrap">
+      <button class="theme-toggle" id="themeToggleSidebar" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 15a5 5 0 100-10 5 5 0 000 10zM10 0a1 1 0 011 1v2a1 1 0 11-2 0V1a1 1 0 011-1zm0 17a1 1 0 011 1v2a1 1 0 11-2 0v-2a1 1 0 011-1zM3.05 3.05a1 1 0 011.414 0l1.415 1.414A1 1 0 114.464 5.88L3.05 4.464a1 1 0 010-1.414zm11.657 11.657a1 1 0 011.415 0l1.414 1.414a1 1 0 11-1.414 1.415l-1.415-1.415a1 1 0 010-1.414zM0 10a1 1 0 011-1h2a1 1 0 110 2H1a1 1 0 01-1-1zm17 0a1 1 0 011-1h2a1 1 0 110 2h-2a1 1 0 01-1-1zM3.05 16.95a1 1 0 010-1.415l1.414-1.414a1 1 0 111.415 1.414L4.464 16.95a1 1 0 01-1.414 0zM14.707 5.88a1 1 0 010-1.414l1.414-1.415a1 1 0 111.415 1.415l-1.415 1.414a1 1 0 01-1.414 0z"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+        <span class="theme-toggle-label">Dark mode</span>
       </button>
     </div>
     <ul class="nav-links">
@@ -68,7 +85,10 @@
       </svg>
       <span class="logo-text">Apex Bank</span>
     </div>
-    <div style="width: 24px;"></div>
+    <button class="theme-toggle theme-toggle-mobile" id="themeToggleMobile" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M10 15a5 5 0 100-10 5 5 0 000 10zM10 0a1 1 0 011 1v2a1 1 0 11-2 0V1a1 1 0 011-1zm0 17a1 1 0 011 1v2a1 1 0 11-2 0v-2a1 1 0 011-1zM3.05 3.05a1 1 0 011.414 0l1.415 1.414A1 1 0 114.464 5.88L3.05 4.464a1 1 0 010-1.414zm11.657 11.657a1 1 0 011.415 0l1.414 1.414a1 1 0 11-1.414 1.415l-1.415-1.415a1 1 0 010-1.414zM0 10a1 1 0 011-1h2a1 1 0 110 2H1a1 1 0 01-1-1zm17 0a1 1 0 011-1h2a1 1 0 110 2h-2a1 1 0 01-1-1zM3.05 16.95a1 1 0 010-1.415l1.414-1.414a1 1 0 111.415 1.414L4.464 16.95a1 1 0 01-1.414 0zM14.707 5.88a1 1 0 010-1.414l1.414-1.415a1 1 0 111.415 1.415l-1.415 1.414a1 1 0 01-1.414 0z"/></svg>
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+    </button>
   </div>
 
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
