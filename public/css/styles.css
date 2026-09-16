@@ -24,6 +24,28 @@
   --sidebar-width: 260px;
 }
 
+/* ── Dark theme ── */
+[data-theme="dark"] {
+  --color-primary: #3B82F6;
+  --color-accent: #60A5FA;
+  --color-accent-light: #1E3A5F;
+  --color-success: #4ADE80;
+  --color-success-light: #14532D;
+  --color-danger: #F87171;
+  --color-danger-light: #7F1D1D;
+  --color-purple: #A78BFA;
+  --color-purple-light: #4C1D95;
+  --color-orange: #FB923C;
+  --color-orange-light: #7C2D12;
+  --color-bg: #0F172A;
+  --color-surface: #1E293B;
+  --color-text: #F1F5F9;
+  --color-text-secondary: #94A3B8;
+  --color-border: #334155;
+  --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.4), 0 2px 4px rgba(0,0,0,0.3);
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -41,6 +63,25 @@ body {
   color: var(--color-text);
   line-height: 1.5;
   min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body,
+.sidebar,
+.mobile-header,
+.bottom-nav,
+.sidebar-overlay,
+.card,
+.toggle,
+.status-badge,
+.category-pill,
+.progress-bar,
+.progress-fill,
+.chart-bar-wrapper,
+.monthly-bar-track,
+.transactions-table tbody tr,
+.theme-toggle {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 /* ── Sidebar ── */
@@ -1055,6 +1096,55 @@ body {
   .account-detail-header {
     grid-template-columns: 1fr;
   }
+}
+
+/* ── Theme Toggle ── */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.85);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  background: rgba(255,255,255,0.16);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.theme-toggle .icon-sun,
+.theme-toggle .icon-moon {
+  display: none;
+  width: 18px;
+  height: 18px;
+}
+
+[data-theme="light"] .theme-toggle .icon-moon {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+.mobile-header .theme-toggle {
+  border-color: var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.mobile-header .theme-toggle:hover {
+  background: var(--color-bg);
 }
 
 @media (max-width: 640px) {
