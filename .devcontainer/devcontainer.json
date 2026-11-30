@@ -13,6 +13,9 @@
     "PORT": "3000"
   },
 
+  // Publish port 3000 to the host so Coder can proxy it
+  "runArgs": ["-p", "3000:3000"],
+  
   "forwardPorts": [3000],
   "portsAttributes": {
     "3000": {
