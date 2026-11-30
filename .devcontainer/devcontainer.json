@@ -1,0 +1,47 @@
+{
+  "name": "Apex Bank Dashboard",
+  // Node 22 matches the production Dockerfile (node:22-alpine)
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+
+  // Keep node_modules in a container volume: faster than a Windows bind mount
+  // and avoids mixing host/container native binaries.
+  "mounts": [
+    "source=bank-demo-app-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume"
+  ],
+
+  "containerEnv": {
+    "PORT": "3000"
+  },
+
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Bank Dashboard",
+      "onAutoForward": "openBrowser"
+    }
+  },
+
+  // The volume is created root-owned; hand it to the 'node' user, then install deps.
+  "postCreateCommand": "sudo chown node:node node_modules && npm ci",
+
+  // Start the server (watch mode) in a VS Code terminal each time the container is opened.
+  "postAttachCommand": {
+    "server": "npm run dev"
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "files.associations": {
+          "*.ejs": "html"
+        }
+      }
+    }
+  },
+
+  "remoteUser": "node"
+}

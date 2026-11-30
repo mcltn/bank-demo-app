@@ -57,6 +57,14 @@ npm run stop
 
 Or press `Ctrl+C` in the terminal where the server is running.
 
+## Dev Container (Optional)
+
+The repo includes a `.devcontainer/` config with Node 22 (the same version as the Dockerfile), with dependencies installed automatically.
+
+1. Install [Docker](https://www.docker.com/) and the VS Code **Dev Containers** extension.
+2. Open the folder in VS Code and run **Dev Containers: Reopen in Container**.
+3. Once it opens, the server starts automatically with `npm run dev` (auto-restarts on file changes) and opens **http://localhost:3000** in your browser.
+
 ## Running with Docker (Optional)
 
 ### Build the image
