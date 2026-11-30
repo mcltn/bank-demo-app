@@ -15,7 +15,7 @@
 
   // Publish port 3000 to the host so Coder can proxy it
   "runArgs": ["-p", "3000:3000"],
-  
+
   "forwardPorts": [3000],
   "portsAttributes": {
     "3000": {
@@ -29,7 +29,7 @@
 
   // Start the server (watch mode) in a VS Code terminal each time the container is opened.
   "postAttachCommand": {
-    "server": "npm run dev"
+    "server": "nohup npm run dev > /tmp/dev.log 2>&1 &"
   },
 
   "customizations": {
